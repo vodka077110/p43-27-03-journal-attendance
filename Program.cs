@@ -5,24 +5,66 @@ class Program
     // Пример: "++у+н" → 3 из 4 → 75
     static int Percent(string marks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int present = 0; // сколько '+'
+        int absent = 0;  // сколько 'н'
+        foreach (char mark in marks)
+        {
+            if (mark == '+') present++;
+            if (mark == 'н') absent++;
+        }
+
+        int total = present + absent; // 'у' сюда не входит
+        if (total == 0)
+            return 100;
+        return present * 100 / total; // деление целых чисел само отбрасывает дробь
     }
 
     // 2) Самая длинная серия пропусков: сколько 'н' подряд. Любая другая отметка серию прерывает.
     // Пример: "+нн+ннн+" → 3
     static int LongestAbsence(string marks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int current = 0; // текущая серия пропусков
+        int longest = 0; // самая длинная серия
+        foreach (char mark in marks)
+        {
+            if (mark == 'н')
+            {
+                current++;
+                if (current > longest)
+                    longest = current;
+            }
+            else
+            {
+                current = 0; // любая другая отметка прерывает серию
+            }
+        }
+        return longest;
     }
 
     // 3) Имена студентов, у которых Percent меньше minPercent, в новом массиве, в порядке списка.
     //    Размер массива сначала посчитайте (как в Задании 8 про высокий балл на РО 4.2).
     static string[] AtRisk(Attendance[] list, int minPercent)
     {
-        // TODO: напишите решение здесь
-        return new string[0];
+        // Первый проход: считаем, сколько таких студентов
+        int count = 0;
+        foreach (Attendance a in list)
+        {
+            if (Percent(a.Marks) < minPercent)
+                count++;
+        }
+
+        // Второй проход: записываем их имена в массив нужного размера
+        string[] names = new string[count];
+        int index = 0;
+        foreach (Attendance a in list)
+        {
+            if (Percent(a.Marks) < minPercent)
+            {
+                names[index] = a.Name;
+                index++;
+            }
+        }
+        return names;
     }
 
     static void Main()
